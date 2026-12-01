@@ -1,0 +1,33 @@
+# 비밀값 — 절대 커밋하지 않는다
+passwords.yml
+*.key
+*.pem
+*.ppk
+id_rsa*
+id_ed25519*
+.env
+credentials
+aws_credentials
+*.retry
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 빌드 산출물
+*.o
+*.out
+a.out
+target/
+__pycache__/
+
+# 용량이 큰 원본 (레포에 넣지 않는다)
+*.docx
+*.pdf
+*.qcow2
+*.img
+*.iso
+*.box
