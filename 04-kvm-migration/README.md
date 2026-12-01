@@ -50,8 +50,15 @@ UTM 게스트 안에서 다시 KVM 을 돌린다. 서버 두 대(`servera`, `ser
 
 부팅은 되는데 화면에 아무것도 나오지 않았다. 콘솔 장치 설정 문제.
 
-## 회수할 코드
+## 파일
 
-- [ ] `hellocloud.c`
-- [ ] `test.sh`
-- [ ] `virt-install` 명령 (변경한 옵션 포함)
+| 파일 | 내용 |
+| --- | --- |
+| [`src/hellocloud.c`](src/hellocloud.c) | 각 영역의 주소를 출력하고 `sleep(600)` 으로 `pmap` 관찰 시간을 번다 |
+| [`src/test.sh`](src/test.sh) | 1초마다 카운트와 시각을 출력. 마이그레이션 중 연속성 확인용 |
+| [`src/virt-install.md`](src/virt-install.md) | 강의자료와 다르게 지정한 옵션 네 가지 |
+
+```bash
+gcc hellocloud.c -o hellocloud && ./hellocloud &
+pmap -x $!
+```

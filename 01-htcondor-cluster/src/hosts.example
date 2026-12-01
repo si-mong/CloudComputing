@@ -1,0 +1,4 @@
+# /etc/hosts — 세 노드에 모두 동일하게 넣는다
+192.168.128.101 main.cloud.org  main
+192.168.128.102 work1.cloud.org work1
+192.168.128.103 work2.cloud.org work2

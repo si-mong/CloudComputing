@@ -1,0 +1,10 @@
+# /etc/kolla/globals.yml 에서 주석을 제외한 활성 설정 전부
+# (나머지는 kolla-ansible 기본 파일 그대로다)
+---
+workaround_ansible_issue_8743: true
+kolla_base_distro: "ubuntu"
+openstack_tag_suffix: "-aarch64"
+network_interface: "enp0s1"
+neutron_external_interface: "enp0s2"
+kolla_internal_vip_address: "192.168.64.250"
+nova_compute_virt_type: "qemu"

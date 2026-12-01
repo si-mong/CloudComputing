@@ -35,9 +35,15 @@ AMI 로 만든 인스턴스가 **아무 설정 없이 Pool 에 합류**하는 �
 
 조직에 걸린 **SCP(Service Control Policy)** 가 인스턴스 생성을 차단하고 있었다.
 
-## 회수할 코드
+## 파일
 
-- [ ] 동적 관리 툴 소스 (`condorStatus()` 메서드 포함)
-- [ ] 보안 그룹 설정 요약
+- [`src/condorStatus.java`](src/condorStatus.java) — 9장 연습문제 3 의 답. 직접 추가한 메서드
 
-> 액세스 키는 절대 포함하지 않는다. 자격 증명은 환경변수나 `~/.aws/credentials` 로 분리한다.
+교재의 `awsTest.java` 본체는 저장소에 넣지 않았다. 메뉴에 9번 항목과 `case 9` 를 추가하고 이 메서드를 붙이면 된다.
+
+```
+Running condor_status on ec2-....compute-1.amazonaws.com ....
+Name                OpSys      Arch   State     Activity ...
+```
+
+자격 증명은 `AmazonEC2ClientBuilder.defaultClient()` 가 `~/.aws/credentials` 에서 읽는다. 코드에 키를 넣지 않는다. 인스턴스 ID 와 키 파일 경로는 플레이스홀더로 바꿔 두었다.

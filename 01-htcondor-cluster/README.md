@@ -45,11 +45,41 @@
 
 ## 파일
 
-- [`src/ssh_config.example`](src/ssh_config.example) — 맥에서 세 노드로 접속하는 `~/.ssh/config`
+| 경로 | 내용 |
+| --- | --- |
+| [`src/jobs/`](src/jobs/) | 잡 디스크립션과 실행 스크립트 |
+| [`src/hosts.example`](src/hosts.example) | `/etc/hosts` |
+| [`src/ssh_config.example`](src/ssh_config.example) | 맥에서 세 노드로 접속하는 `~/.ssh/config` |
 
-### 회수 대기
+```bash
+cd src/jobs/01.date && condor_submit date.jds
+```
 
-> VM 에서 가져와 `src/` 에 넣는다.
+| 디렉터리 | 핵심 |
+| --- | --- |
+| `01.date` | 가장 단순한 작업. `queue` |
+| `02.argument` | `arguments = 1 10` |
+| `03.multiple` | `queue 10` — 출력 파일이 겹친다 |
+| `04.multiple` | `initialdir` 로 디렉터리 분리 |
+| `05.multiple` | `out.$(Process).txt` 로 파일 이름 분리 |
+| `06.multiple` | `initialdir = run_$(Process)` — 둘을 합친 형태 |
+| `07.requirement` | `requirements` 로 실행 노드 제한 |
+| `slot_test` | `request_cpus` / `request_memory` 와 슬롯 수 |
 
-- [ ] 잡 디스크립션 파일 7종
-- [ ] `/etc/hosts`
+### aarch64 에서 requirements 가 달라진다
+
+교재와 강의자료는 이렇게 쓴다.
+
+```
+requirements = (OpSys == "LINUX" && Arch == "INTEL")
+```
+
+이 조건을 만족하는 슬롯이 **이 클러스터에는 없다.** 작업은 제출되지만 idle 상태로 머문다. `src/jobs/07.requirement/req-error.jds` 가 그 상태를 재현한다.
+
+`condor_status -long` 으로 확인하면 `Arch = "aarch64"` 다. 그래서 `requirement.jds` 에서는 이렇게 고쳤다.
+
+```
+requirements = (OpSys == "LINUX" && Arch == "aarch64")
+```
+
+작업이 왜 안 돌아가는지 보여주는 실습이라, 두 파일을 모두 남겨 두었다.

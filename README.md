@@ -37,7 +37,9 @@
 
 | 증상 | 원인 | 위치 |
 | --- | --- | --- |
+| 게스트가 `cortex-a15` 로 떠 부팅 실패 | QEMU 기본 CPU 모델. `--cpu cortex-a57` 로 지정 | [04](04-kvm-migration/) |
 | `utmctl clone` 이 동작하지 않음 | VirtualBox `VBoxManage clonevm` 의 UTM 대응 명령이 불완전 | [01](01-htcondor-cluster/) |
+| 작업이 idle 에서 안 넘어감 | 교재의 `Arch == "INTEL"` 조건을 만족하는 슬롯이 없음 | [01](01-htcondor-cluster/) |
 | `condor_status` 에 워커 노드가 안 뜸 | Rocky 기본 firewalld 가 HTCondor 포트를 차단 | [02](02-automation/) |
 | Vagrant 공개 박스를 쓸 수 없음 | `bento/rockylinux-10` 에 aarch64 이미지가 없어 박스를 직접 제작 | [02](02-automation/) |
 | 패키지 설치가 전부 실패 | 보안 그룹 아웃바운드 규칙 누락 | [03](03-aws-dynamic/) |

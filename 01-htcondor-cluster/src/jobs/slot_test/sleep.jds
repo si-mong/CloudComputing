@@ -1,0 +1,14 @@
+executable          = /bin/sleep
+arguments           = 300
+transfer_executable = false
+
+request_cpus   = 1
+request_memory = 100MB
+
+output = out.$(Process).txt
+error  = err.$(Process).txt
+log    = log.txt
+
+queue 5
+
+

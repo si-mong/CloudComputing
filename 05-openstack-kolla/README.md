@@ -67,9 +67,33 @@ qemu-system-aarch64 ... -cpu cortex-a15
 
 `cortex-a15` 는 **32비트 ARMv7** CPU 다. 64비트 게스트가 그 위에서 실행될 수 없다. CPU 모델을 지정하지 않으면 QEMU 가 이 값을 기본으로 잡는다.
 
-## 회수할 코드
+## 파일
 
-- [ ] `globals.yml` (비밀값 제거)
-- [ ] 네트워크 설정
+배포를 4단계로 나눠 스크립트로 만들었다. 순서대로 실행한다.
 
-> `passwords.yml` 은 절대 포함하지 않는다. 캡처에 `keystone_admin_password` 가 보이는 이미지도 마스킹 후에 올린다.
+| 파일 | 내용 |
+| --- | --- |
+| [`src/os_01_prep.sh`](src/os_01_prep.sh) | 호스트 준비, 패키지 및 kolla-ansible 설치 |
+| [`src/os_02_config.sh`](src/os_02_config.sh) | `globals.yml` 등 설정 생성 |
+| [`src/os_03_deploy.sh`](src/os_03_deploy.sh) | `bootstrap-servers` → `prechecks` → `deploy` |
+| [`src/os_04_post.sh`](src/os_04_post.sh) | 클라이언트 설치, 데모 리소스 생성, 확인 |
+| [`src/globals.active.yml`](src/globals.active.yml) | `globals.yml` 에서 주석을 뺀 활성 설정 전부 |
+
+`deploy` 는 30분~1시간 걸린다. 스크립트에 tmux 안에서 돌리라고 적어 두었다.
+
+### 활성 설정은 7줄뿐이다
+
+```yaml
+workaround_ansible_issue_8743: true
+kolla_base_distro: "ubuntu"
+openstack_tag_suffix: "-aarch64"
+network_interface: "enp0s1"
+neutron_external_interface: "enp0s2"
+kolla_internal_vip_address: "192.168.64.250"
+nova_compute_virt_type: "qemu"
+```
+
+나머지 700여 줄은 kolla-ansible 기본 파일 그대로라 저장소에는 넣지 않았다.
+
+> `passwords.yml`, `admin-openrc.sh`, `clouds.yaml` 은 비밀값이 들어 있어 포함하지 않았다.
+> 캡처에 `keystone_admin_password` 가 보이는 이미지도 마스킹 후에 올린다.
