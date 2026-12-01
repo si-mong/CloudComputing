@@ -1,0 +1,119 @@
+---
+- name: HTCondor Installation
+  hosts: cluster
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Disable SELinux
+      ansible.posix.selinux:
+        state: permissive
+        policy: targeted
+
+    - name: Modify /etc/hosts file
+      ansible.builtin.blockinfile:
+        path: /etc/hosts
+        block: |
+          192.168.64.23 main.cloud.org main
+          192.168.64.24 work1.cloud.org work1
+          192.168.64.25 work2.cloud.org work2
+
+    - name: Ensure OpenSSH fully update
+      ansible.builtin.dnf:
+        name:
+          - openssh-server
+          - openssh-clients
+          - openssl
+          - openssl-libs
+        state: latest
+
+    - name: Install wget package
+      ansible.builtin.dnf:
+        name: wget
+        state: present
+
+    - name: Install EPEL
+      ansible.builtin.dnf:
+        name: epel-release
+        state: present
+
+    - name: Install HTCondor Repository for EL10
+      ansible.builtin.dnf:
+        name: https://research.cs.wisc.edu/htcondor/repo/25.0/htcondor-release-current.el10.noarch.rpm
+        state: present
+        disable_gpg_check: yes
+
+    - name: Install condor
+      ansible.builtin.dnf:
+        name: condor
+        state: present
+
+- name: HTCondor Main Node Setup
+  hosts: main
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Remove old configuration file
+      ansible.builtin.file:
+        path: /etc/condor/config.d/condor_config.local
+        state: absent
+
+    - name: Creating a configuration file
+      ansible.builtin.copy:
+        dest: /etc/condor/config.d/condor_config.local
+        content: |
+          UID_DOMAIN = cloud.org
+          ALLOW_READ = *
+          ALLOW_WRITE = 192.168.64.*
+          CONDOR_ADMIN = root@$(FULL_HOSTNAME)
+          CONDOR_HOST = main.cloud.org
+          IN_HIGHPORT = 9999
+          IN_LOWPORT = 9000
+          REQUIRE_LOCAL_CONFIG_FILE = False
+          NETWORK_INTERFACE = enp0s1
+          DAEMON_LIST = MASTER, SCHEDD, COLLECTOR, NEGOTIATOR
+          SEC_DEFAULT_AUTHENTICATION_METHODS = CLAIMTOBE
+          SEC_CLIENT_AUTHENTICATION_METHODS = CLAIMTOBE
+        mode: '0644'
+
+    - name: Restart HTCondor
+      ansible.builtin.service:
+        name: condor
+        state: restarted
+        enabled: yes
+
+- name: HTCondor Worker Node Setup
+  hosts: worker
+  become: yes
+  become_user: root
+
+  tasks:
+    - name: Remove old configuration file
+      ansible.builtin.file:
+        path: /etc/condor/config.d/condor_config.local
+        state: absent
+
+    - name: Creating a configuration file
+      ansible.builtin.copy:
+        dest: /etc/condor/config.d/condor_config.local
+        content: |
+          UID_DOMAIN = cloud.org
+          ALLOW_READ = *
+          ALLOW_WRITE = 192.168.64.*
+          CONDOR_ADMIN = root@$(FULL_HOSTNAME)
+          CONDOR_HOST = main.cloud.org
+          IN_HIGHPORT = 9999
+          IN_LOWPORT = 9000
+          REQUIRE_LOCAL_CONFIG_FILE = False
+          NETWORK_INTERFACE = enp0s1
+          DAEMON_LIST = MASTER, STARTD
+          SEC_DEFAULT_AUTHENTICATION_METHODS = CLAIMTOBE
+          SEC_CLIENT_AUTHENTICATION_METHODS = CLAIMTOBE
+        mode: '0644'
+
+    - name: Restart HTCondor
+      ansible.builtin.service:
+        name: condor
+        state: restarted
+        enabled: yes

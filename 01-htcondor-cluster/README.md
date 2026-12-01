@@ -43,10 +43,13 @@
 
 복제 후에는 각 VM 에서 `GRUB_TIMEOUT` 이 유지되는지, 호스트명과 IP 가 제대로 분리되는지 확인해야 한다.
 
-## 회수할 코드
+## 파일
+
+- [`src/ssh_config.example`](src/ssh_config.example) — 맥에서 세 노드로 접속하는 `~/.ssh/config`
+
+### 회수 대기
 
 > VM 에서 가져와 `src/` 에 넣는다.
 
 - [ ] 잡 디스크립션 파일 7종
 - [ ] `/etc/hosts`
-- [ ] `~/.ssh/config`

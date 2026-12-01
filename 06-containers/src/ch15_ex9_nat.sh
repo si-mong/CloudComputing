@@ -6,7 +6,7 @@
 # Rocky Linux 10 은 iptables 바이너리를 더 이상 제공하지 않고 nftables + firewalld 만 사용한다.
 # 따라서 firewalld 로 동일한 효과를 구성한다.
 set -u
-LOGDIR="${LOGDIR:-$PWD}"
+LOGDIR=/root/ch15-lab
 LOGFILE="$LOGDIR/ch15-ex9d-$(date +%Y%m%d-%H%M%S).log"
 exec > >(tee -a "$LOGFILE") 2>&1
 

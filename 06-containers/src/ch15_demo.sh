@@ -1,12 +1,12 @@
 #!/bin/bash
-# Ch15 네임스페이스 실습 - 화면 단위로 끊어서 실행한다.
-# 각 단계가 끝나면 멈추므로 확인 후 Enter 를 누르면 다음으로 넘어간다.
+# Ch15 캡처용 - 화면 단위로 끊어서 실행한다.
+# 각 단계가 끝나면 멈추므로 스크린샷을 찍고 Enter 를 누르면 다음으로 넘어간다.
 # 실행:  sudo bash ch15_demo.sh
 set -u
 
 step() {
   echo
-  echo "─────────── 확인 후 Enter ───────────"
+  echo "─────────── 스크린샷 찍고 Enter ───────────"
   read -r _ < /dev/tty
   clear
   echo "##### $* #####"
@@ -21,7 +21,7 @@ pkill -f "nginx: master" 2>/dev/null
 sleep 1
 clear
 
-echo "##### [1/10] 실습 환경 + 마운트 네임스페이스 #####"
+echo "##### [1/10] 실습 환경 + 마운트 네임스페이스 (p11~p15) #####"
 echo
 cat /etc/redhat-release; uname -m
 echo "$ readlink /proc/\$\$/ns/mnt   (부모)"; readlink /proc/$$/ns/mnt
@@ -39,7 +39,7 @@ echo "$ (부모) mount | grep /mnt  →  아래가 비어 있으면 분리 성�
 mount | grep " /mnt " || echo "  (없음)"
 echo "$ (부모) ls -l /mnt :"; ls -l /mnt/
 
-step "[2/10] UTS 네임스페이스"
+step "[2/10] UTS 네임스페이스 (p16~p18)"
 echo "$ hostname   (부모)"; hostname
 echo
 echo "$ unshare -u /bin/bash  → 자식에서 호스트명 변경"
@@ -50,7 +50,7 @@ echo
 echo "$ strace 로 시스템 콜 확인"
 strace -f -e trace=unshare unshare -u /bin/bash -c true 2>&1 | grep unshare | head -3
 
-step "[3/10] PID 네임스페이스"
+step "[3/10] PID 네임스페이스 (p19~p22)"
 echo "$ echo \$\$   (부모)"; echo $$
 echo
 echo "$ unshare -mpf /bin/bash"
@@ -64,14 +64,14 @@ unshare -mpf /bin/bash -c '
   echo "  (자식) pstree :"; pstree
 '
 
-step "[4/10] clone(CLONE_NEWPID) 프로그램"
-echo "$ cat pid_namespace.c  (핵심 부분)"
-sed -n '9,24p' "$(dirname "$0")/pid_namespace.c"
+step "[4/10] clone(CLONE_NEWPID) 프로그램 (p23~p24)"
+echo "$ cat /root/pid_namespace.c  (핵심 부분)"
+sed -n '9,24p' /root/pid_namespace.c
 echo
 echo "$ gcc pid_namespace.c -o pid_namespace && ./pid_namespace"
-"$(dirname "$0")/pid_namespace"
+/root/pid_namespace
 
-step "[5/10] IPC 네임스페이스"
+step "[5/10] IPC 네임스페이스 (p26~p27)"
 echo "$ readlink /proc/self/ns/ipc   (부모)"; readlink /proc/self/ns/ipc
 echo
 echo "$ unshare -mipf /bin/bash"
@@ -82,7 +82,7 @@ unshare -mipf /bin/bash -c '
   echo "  (자식) ipcs -q :"; ipcs -q
 '
 
-step "[6/10] 네트워크 네임스페이스와 nginx"
+step "[6/10] 네트워크 네임스페이스와 nginx (p28~p36)"
 ip netns add netns1
 ip netns exec netns1 ip link set dev lo up
 echo "$ ip netns add netns1 ; ip netns exec netns1 ip link set dev lo up"
@@ -100,7 +100,7 @@ echo
 echo "$ ss -nat | grep LISTEN                      (루트)"; ss -nat | grep LISTEN
 echo "$ ip netns exec netns1 ss -nat | grep LISTEN (netns1)"; ip netns exec netns1 ss -nat | grep LISTEN
 
-step "[7/10] veth 쌍으로 네임스페이스 연결"
+step "[7/10] veth 쌍으로 네임스페이스 연결 (p37~p45)"
 ip link add veth1 type veth peer name veth2
 ip link set veth1 netns netns1
 ip a add 10.0.100.2/24 dev veth2
@@ -118,7 +118,7 @@ ping -c 2 10.0.100.1 | tail -3
 echo "$ ip netns exec netns1 ping -c 2 10.0.100.2   (netns1 → 루트)"
 ip netns exec netns1 ping -c 2 10.0.100.2 | tail -3
 
-step "[8/10] 브리지(br0)를 통한 연결"
+step "[8/10] 브리지(br0)를 통한 연결 (p47~p54)"
 ip netns exec netns1 ip link delete veth1 2>/dev/null
 ip netns add netns2
 ip link add br0 type bridge && ip link set br0 up
@@ -146,7 +146,7 @@ echo
 echo "$ ip netns exec netns1 ping -c 2 10.0.100.102"
 ip netns exec netns1 ping -c 2 10.0.100.102 | tail -3
 
-step "[9/10] 외부 통신과 라우팅"
+step "[9/10] 외부 통신과 라우팅 (p55~p67)"
 echo "$ ping -c 2 8.8.8.8                        (호스트)"; ping -c 2 8.8.8.8 | tail -2
 echo "$ ip netns exec netns1 ping -c 2 8.8.8.8   (netns1)"
 ip netns exec netns1 ping -c 2 -W 1 8.8.8.8 2>&1 | tail -2
@@ -193,6 +193,6 @@ for ns in netns1 netns2 netns3; do
 done
 
 echo
-echo "─────────── 마지막 화면입니다. 확인 후 Enter ───────────"
+echo "─────────── 마지막 화면입니다. 스크린샷 찍고 Enter ───────────"
 read -r _ < /dev/tty
 echo "완료"

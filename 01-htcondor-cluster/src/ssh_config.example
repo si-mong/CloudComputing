@@ -1,0 +1,5 @@
+# ~/.ssh/config
+# 맥 계정명과 게스트 계정명이 달라 User 를 지정해야 한다.
+Host main work1 work2
+    User <게스트 계정>
+    IdentityFile ~/.ssh/<개인키>

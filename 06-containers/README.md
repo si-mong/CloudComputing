@@ -63,8 +63,20 @@ firewall-cmd --zone=public  --add-masquerade         # NAT
 
 앞의 네임스페이스 실습에서 손으로 하던 것을 Docker 가 한 번에 해준다는 점을 비교해 보면 좋다.
 
-## 회수할 코드
+## 파일
 
-- [x] `src/ch15_demo.sh`
-- [x] `src/ch15_ex9_nat.sh`
-- [ ] `pid_namespace.c`
+| 파일 | 내용 |
+| --- | --- |
+| [`src/ch15_lab.sh`](src/ch15_lab.sh) | 슬라이드 p11~p67 전 과정을 로그로 남기며 수행 |
+| [`src/ch15_demo.sh`](src/ch15_demo.sh) | 같은 내용을 10단계로 끊어 화면 단위로 보여준다 |
+| [`src/ch15_ex9.sh`](src/ch15_ex9.sh) | 연습문제 9 — 그림 15.12 구성과 (a)~(d) 확인 |
+| [`src/ch15_ex9_nat.sh`](src/ch15_ex9_nat.sh) | (d) 외부 통신. firewalld 로 NAT 구성 |
+| [`src/ch15_cleanup.sh`](src/ch15_cleanup.sh) | 네임스페이스·브리지·veth 원복. 재실행 전에 돌린다 |
+| [`src/pid_namespace.c`](src/pid_namespace.c) | `clone(CLONE_NEWPID)` 직접 호출 |
+
+`ch15_lab.sh` 머리말에 슬라이드와 다르게 한 네 가지를 적어 두었다.
+
+1. Apple Silicon 이라 VirtualBox 대신 UTM/QEMU aarch64 VM 사용
+2. NIC 이름이 `enp0s3`/`enp0s8` 과 달라 기본 경로 인터페이스를 **자동 탐지**
+3. 터미널 2개가 필요한 실습은 자식 프로세스를 백그라운드로 띄워 재현
+4. p22 의 `mount -t proc none /proc` 은 호스트에 영향을 주지 않도록 `unshare -mpf` 로 수행

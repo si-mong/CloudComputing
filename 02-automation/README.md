@@ -35,8 +35,28 @@ condor_status -any
 
 포트를 열어준 뒤 정상 등록됐다.
 
-## 회수할 코드
+## 파일
 
-- [ ] `Vagrantfile`
-- [ ] Ansible 플레이북
-- [ ] 인벤토리 파일
+| 파일 | 내용 |
+| --- | --- |
+| [`src/Vagrantfile`](src/Vagrantfile) | 노드 3대 정의. `local/rocky10` 은 **직접 제작한 박스**다 |
+| [`src/htcondor.yaml`](src/htcondor.yaml) | 플레이북. cluster / main / worker 3개 플레이 |
+| [`src/hosts.ini`](src/hosts.ini) | 인벤토리. 경로는 환경에 맞게 바꾼다 |
+| [`src/ansible.cfg`](src/ansible.cfg) | `host_key_checking = False` |
+
+실행:
+
+```bash
+vagrant up
+ansible-playbook -i hosts.ini htcondor.yaml
+```
+
+### 플레이북 구조
+
+| 플레이 | 대상 | 하는 일 |
+| --- | --- | --- |
+| HTCondor Installation | `cluster` | SELinux permissive, `/etc/hosts`, EPEL, HTCondor 저장소(EL10), condor 설치 |
+| Main Node Setup | `main` | `DAEMON_LIST = MASTER, SCHEDD, COLLECTOR, NEGOTIATOR` |
+| Worker Node Setup | `worker` | `DAEMON_LIST = MASTER, STARTD` |
+
+`NETWORK_INTERFACE = enp0s1` 로 지정한 부분이 UTM 환경에 맞춘 것이다. 강의 환경에서는 인터페이스 이름이 다르다.
