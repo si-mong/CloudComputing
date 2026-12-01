@@ -27,7 +27,6 @@
 | [04](04-kvm-migration/) | KVM 가상화와 라이브 마이그레이션 | 10~12장 | 마이그레이션 절차, 가상메모리 분석 |
 | [05](05-openstack-kolla/) | kolla-ansible 로 오픈스택 구축 | 13장 | globals.yml |
 | [06](06-containers/) | 리눅스 네임스페이스와 Docker | 14~15장 | 네임스페이스 실습 스크립트 |
-| [exercises](exercises/) | 교재 연습문제 정리 | 2~15장 | 개념 정리 |
 
 ---
 
