@@ -47,3 +47,17 @@ Name                OpSys      Arch   State     Activity ...
 ```
 
 자격 증명은 `AmazonEC2ClientBuilder.defaultClient()` 가 `~/.aws/credentials` 에서 읽는다. 코드에 키를 넣지 않는다. 인스턴스 ID 와 키 파일 경로는 플레이스홀더로 바꿔 두었다.
+
+## 실행 결과
+
+![구성도. 로컬 Java SDK 가 EC2 를 조작하고, 뜬 인스턴스는 스스로 Pool 에 합류한다](images/01_architecture.png)
+
+*구성도. 로컬 Java SDK 가 EC2 를 조작하고, 뜬 인스턴스는 스스로 Pool 에 합류한다*
+
+![AMI 로 생성한 워커까지 합류해 슬롯이 3개가 된다](images/02_condor_status_3slots.png)
+
+*AMI 로 생성한 워커까지 합류해 슬롯이 3개가 된다*
+
+![아웃바운드 규칙이 없어 인스턴스의 외부 요청이 타임아웃된다](images/03_trouble_outbound_timeout.png)
+
+*아웃바운드 규칙이 없어 인스턴스의 외부 요청이 타임아웃된다*
