@@ -62,3 +62,17 @@ UTM 게스트 안에서 다시 KVM 을 돌린다. 서버 두 대(`servera`, `ser
 gcc hellocloud.c -o hellocloud && ./hellocloud &
 pmap -x $!
 ```
+
+## 실행 결과
+
+![`virsh migrate --live` 가 100% 로 끝나고 servera 의 도메인 목록이 비워진다](images/01_live_migration.png)
+
+*`virsh migrate --live` 가 100% 로 끝나고 servera 의 도메인 목록이 비워진다*
+
+![serverb 로 넘어간 cirros 에서 카운터가 끊기지 않고 이어진다](images/02_serverb_result.png)
+
+*serverb 로 넘어간 cirros 에서 카운터가 끊기지 않고 이어진다*
+
+![`pmap -x` 로 본 text·data·bss·heap·stack 배치](images/03_hellocloud_pmap.png)
+
+*`pmap -x` 로 본 text·data·bss·heap·stack 배치*
