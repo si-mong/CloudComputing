@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    image: compose-basic:1.0
+    container_name: compose-web
+    ports:
+      - "${WEB_PORT:-8000}:80"
+    environment:
+      REDIS_HOST: ${REDIS_HOST:-redis}
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: compose-redis
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
