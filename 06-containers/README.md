@@ -1,4 +1,4 @@
-# 06. 리눅스 네임스페이스와 Docker
+# 06. 리눅스 네임스페이스
 
 > 교재 14~15장 · 공통 환경은 [docs/environment.md](../docs/environment.md)
 
@@ -62,6 +62,8 @@ firewall-cmd --zone=public  --add-masquerade         # NAT
 | 이식 | `export` → tar → `import` → 실행 |
 
 앞의 네임스페이스 실습에서 손으로 하던 것을 Docker 가 한 번에 해준다는 점을 비교해 보면 좋다.
+
+Dockerfile·리소스 제한·Compose 까지 다룬 본격적인 Docker 실습은 [07. Docker](../07-docker/) 에 따로 두었다.
 
 ## 파일
 

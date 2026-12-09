@@ -26,7 +26,8 @@
 | [03](03-aws-dynamic/) | AWS 동적 자원 관리 | 8~9장 | 인스턴스 제어 툴 |
 | [04](04-kvm-migration/) | KVM 가상화와 라이브 마이그레이션 | 10~12장 | 마이그레이션 절차, 가상메모리 분석 |
 | [05](05-openstack-kolla/) | kolla-ansible 로 오픈스택 구축 | 13장 | globals.yml |
-| [06](06-containers/) | 리눅스 네임스페이스와 Docker | 14~15장 | 네임스페이스 실습 스크립트 |
+| [06](06-containers/) | 리눅스 네임스페이스 | 14~15장 | 네임스페이스 실습 스크립트 |
+| [07](07-docker/) | Docker — 리소스 제한, 도커 허브, Compose | 15장 | Dockerfile, compose.yaml |
 
 ---
 
@@ -50,6 +51,7 @@
 | 오픈스택 이미지를 못 받음 | x86_64 태그만 존재 → `openstack_tag_suffix: "-aarch64"` | [05](05-openstack-kolla/) |
 | 인스턴스가 ACTIVE 인데 부팅 안 됨 | QEMU 기본 CPU 가 `cortex-a15`(32비트 ARMv7) | [05](05-openstack-kolla/) |
 | `iptables: command not found` | Rocky 10 은 nftables + firewalld 만 제공 | [06](06-containers/) |
+| 도커 허브 push 가 거부됨 | 태그에 사용자명이 빠져 공식 네임스페이스로 해석됨 | [07](07-docker/) |
 
 ---
 
