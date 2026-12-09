@@ -83,3 +83,17 @@ requirements = (OpSys == "LINUX" && Arch == "aarch64")
 ```
 
 작업이 왜 안 돌아가는지 보여주는 실습이라, 두 파일을 모두 남겨 두었다.
+
+## 실행 결과
+
+![main 에서 본 워커 2대. `Arch` 가 `aarch64` 로 잡힌다](images/01_condor_status.png)
+
+*main 에서 본 워커 2대. `Arch` 가 `aarch64` 로 잡힌다*
+
+![`Arch == "INTEL"` 조건의 작업은 제출되어도 할당되지 않고 머문다](images/02_job_idle_arch_mismatch.png)
+
+*`Arch == "INTEL"` 조건의 작업은 제출되어도 할당되지 않고 머문다*
+
+![조건을 `aarch64` 로 고치자 작업이 실행된다](images/03_requirements_aarch64.png)
+
+*조건을 `aarch64` 로 고치자 작업이 실행된다*
