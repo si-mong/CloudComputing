@@ -80,3 +80,17 @@ firewall-cmd --zone=public  --add-masquerade         # NAT
 2. NIC 이름이 `enp0s3`/`enp0s8` 과 달라 기본 경로 인터페이스를 **자동 탐지**
 3. 터미널 2개가 필요한 실습은 자식 프로세스를 백그라운드로 띄워 재현
 4. p22 의 `mount -t proc none /proc` 은 호스트에 영향을 주지 않도록 `unshare -mpf` 로 수행
+
+## 실행 결과
+
+![`unshare -mpf` 로 분리한 네임스페이스. `/proc` 재마운트 후 `pstree` 와 IPC 가 분리된다](images/01_namespace_unshare.png)
+
+*`unshare -mpf` 로 분리한 네임스페이스. `/proc` 재마운트 후 `pstree` 와 IPC 가 분리된다*
+
+![br0 로 네임스페이스끼리는 통신되지만 외부로는 나가지 못한다](images/02_netns_bridge_no_external.png)
+
+*br0 로 네임스페이스끼리는 통신되지만 외부로는 나가지 못한다*
+
+![firewalld masquerade 를 걸자 세 네임스페이스 모두 외부와 통신된다](images/03_firewalld_masquerade.png)
+
+*firewalld masquerade 를 걸자 세 네임스페이스 모두 외부와 통신된다*
