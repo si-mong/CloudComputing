@@ -97,3 +97,17 @@ nova_compute_virt_type: "qemu"
 
 > `passwords.yml`, `admin-openrc.sh`, `clouds.yaml` 은 비밀값이 들어 있어 포함하지 않았다.
 > 캡처에 `keystone_admin_password` 가 보이는 이미지도 마스킹 후에 올린다.
+
+## 실행 결과
+
+![`kolla-ansible deploy` 의 PLAY RECAP. `failed=0`](images/01_deploy_play_recap.png)
+
+*`kolla-ansible deploy` 의 PLAY RECAP. `failed=0`*
+
+![`cpu_models = cortex-a57` 로 고친 nova-compute 설정](images/02_cpu_models_cortex_a57.png)
+
+*`cpu_models = cortex-a57` 로 고친 nova-compute 설정*
+
+![Horizon 콘솔에서 부팅을 마친 cirros 인스턴스](images/03_instance_console.png)
+
+*Horizon 콘솔에서 부팅을 마친 cirros 인스턴스*
