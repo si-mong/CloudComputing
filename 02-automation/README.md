@@ -60,3 +60,17 @@ ansible-playbook -i hosts.ini htcondor.yaml
 | Worker Node Setup | `worker` | `DAEMON_LIST = MASTER, STARTD` |
 
 `NETWORK_INTERFACE = enp0s1` 로 지정한 부분이 UTM 환경에 맞춘 것이다. 강의 환경에서는 인터페이스 이름이 다르다.
+
+## 실행 결과
+
+![`vagrant up` 한 번으로 올라온 UTM 가상머신 3대](images/01_vagrant_up_utm.png)
+
+*`vagrant up` 한 번으로 올라온 UTM 가상머신 3대*
+
+![main 의 데몬은 정상인데 워커가 등록되지 않는다. firewalld 가 떠 있다](images/02_workers_missing_firewalld.png)
+
+*main 의 데몬은 정상인데 워커가 등록되지 않는다. firewalld 가 떠 있다*
+
+![방화벽을 내리고 워커의 condor 를 재시작하면 2대가 등록된다](images/03_cluster_after_fix.png)
+
+*방화벽을 내리고 워커의 condor 를 재시작하면 2대가 등록된다*
