@@ -31,10 +31,6 @@ AMI 로 만든 인스턴스가 **아무 설정 없이 Pool 에 합류**하는 �
 
 보안 그룹의 **아웃바운드 규칙이 누락**되어 있었다. 인바운드만 신경 쓰다 놓치기 쉽다.
 
-### 인스턴스 생성이 거부됨
-
-조직에 걸린 **SCP(Service Control Policy)** 가 인스턴스 생성을 차단하고 있었다.
-
 ## 파일
 
 - [`src/condorStatus.java`](src/condorStatus.java) — 9장 연습문제 3 의 답. 직접 추가한 메서드

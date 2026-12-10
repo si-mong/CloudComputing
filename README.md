@@ -43,15 +43,10 @@
 | `condor_status` 에 워커 노드가 안 뜸 | Rocky 기본 firewalld 가 HTCondor 포트를 차단 | [02](02-automation/) |
 | Vagrant 공개 박스를 쓸 수 없음 | `bento/rockylinux-10` 에 aarch64 이미지가 없어 박스를 직접 제작 | [02](02-automation/) |
 | 패키지 설치가 전부 실패 | 보안 그룹 아웃바운드 규칙 누락 | [03](03-aws-dynamic/) |
-| 인스턴스 생성이 거부됨 | 조직 SCP 정책 차단 | [03](03-aws-dynamic/) |
-| KVM 복제 실패 | 저장소 용량 사전 검사 | [04](04-kvm-migration/) |
-| CirrOS 부팅 시 콘솔 출력 없음 | 콘솔 장치 설정 | [04](04-kvm-migration/) |
 | 배포 중 SSH 연결이 끊김 | 외부망 인터페이스의 IP 를 Neutron 이 가져감 | [05](05-openstack-kolla/) |
-| 다운로드가 0 B/s 로 멈춤 | IPv6 경로 문제 | [05](05-openstack-kolla/) |
 | 오픈스택 이미지를 못 받음 | x86_64 태그만 존재 → `openstack_tag_suffix: "-aarch64"` | [05](05-openstack-kolla/) |
 | 인스턴스가 ACTIVE 인데 부팅 안 됨 | QEMU 기본 CPU 가 `cortex-a15`(32비트 ARMv7) | [05](05-openstack-kolla/) |
 | `iptables: command not found` | Rocky 10 은 nftables + firewalld 만 제공 | [06](06-containers/) |
-| 도커 허브 push 가 거부됨 | 태그에 사용자명이 빠져 공식 네임스페이스로 해석됨 | [07](07-docker/) |
 
 ---
 

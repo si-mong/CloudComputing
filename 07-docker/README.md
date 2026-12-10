@@ -49,23 +49,6 @@ cgroup 이 실제로 어떻게 걸리는지 보는 부분이다.
 접속할 때마다 Redis 의 카운터가 올라가고, `volumes` 로 붙인 `redis-data` 덕분에
 `compose down` 후 다시 올려도 방문 횟수가 유지된다.
 
-## 트러블슈팅
-
-### 태그를 잘못 지정해 push 가 거부됨
-
-도커 허브는 `<사용자명>/<이미지명>:<태그>` 형식을 요구한다.
-사용자명 없이 태그를 붙이면 공식 이미지 네임스페이스로 해석되어 권한이 없다며 거부된다.
-
-```
-docker tag flask-basic:1.0 <도커허브계정>/flask-basic:1.0
-docker push <도커허브계정>/flask-basic:1.0
-```
-
-### `.env` 는 커밋하지 않는다
-
-실습에서는 `WEB_PORT`, `REDIS_HOST` 를 `.env` 에 두고 `compose.yaml` 에서 `${WEB_PORT:-8000}` 으로 받았다.
-이 저장소에는 `.env.example` 만 두었다.
-
 ## 파일
 
 ```
@@ -80,6 +63,9 @@ src/compose-basic/      Compose 실습 (web + redis)
   compose.yaml
   .env.example          실습의 .env 내용
 ```
+
+실습에서는 `WEB_PORT`, `REDIS_HOST` 를 `.env` 에 두고 `compose.yaml` 에서 `${WEB_PORT:-8000}` 으로 받았다.
+`.env` 는 커밋하지 않으므로 이 저장소에는 `.env.example` 만 두었다.
 
 `compose-basic/app.py` 의 `health()` 는 과제 캡처가 잘려 끝부분을 복원한 것이다.
 나머지 파일은 캡처 그대로다.
